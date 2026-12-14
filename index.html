@@ -1,1 +1,176 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Макет</title></head><body style="font-family:sans-serif;padding:2rem"><h1>Центр компетенций Актюбинской области</h1><p>Макет готовится. Скоро здесь появится ссылка на актуальную версию.</p></body></html><!-- v2 -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Центр компетенций цифровизации · Актюбинская область</title>
+<meta name="description" content="Единый список медицинских программ области: что стоит на компьютерах больниц и кто принимает решения. Демонстрационный макет.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="site">
+<header class="s-top">
+  <a class="brand" href="index.html" aria-label="На первый экран">
+    <span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l2.5-7 4 14 2.5-7H22"/></svg></span>
+    <span><b>Центр компетенций цифровизации</b><small>Ақтөбе облысы</small></span>
+  </a>
+  <span class="sp"></span>
+  <button class="btn ghost sm gl" type="button" data-gl-open>Словарик</button>
+  <a class="btn sm" href="login.html">Войти в демо</a>
+</header>
+<nav class="qnav" id="qnav" aria-label="Вопросы"></nav>
+
+<main class="deck" id="deck">
+
+  <section class="scr" data-q="Зачем это нужно?">
+    <div class="scr-grid">
+      <div>
+        <span class="eyebrow"><span data-ic="pulse"></span> Единый список программ</span>
+        <h1 style="margin-top:.6rem">Какие программы стоят на компьютерах ваших больниц?</h1>
+        <p class="lead">Сегодня в каждой больнице свой набор. Мы собираем его <span class="hl">в одну картину</span>. Решения принимают люди, не программа.</p>
+        <div class="actions">
+          <button class="btn lg" type="button" data-next>Как это устроено <span data-ic="arrow"></span></button>
+          <a class="btn lg ghost" href="login.html">Войти в демо</a>
+        </div>
+      </div>
+      <div class="monitor" aria-label="Пример показателей">
+        <div class="mh"><span>Область · пример</span><span class="live">демо-данные</span></div>
+        <div class="vitals">
+          <div class="vital" style="--c:#35d3e3"><b>18</b><span>больниц и поликлиник</span></div>
+          <div class="vital" style="--c:#ffd23f"><b>227</b><span><button class="term" style="color:#a9c6ce;border-color:#ffd23f" data-term="pk">компьютеров</button> под наблюдением</span></div>
+          <div class="vital" style="--c:#ff7a70"><b>30</b><span>программ в реестре</span></div>
+        </div>
+        <svg class="trace" viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50H60l8-6 8 6H110l8-40 12 80 8-40H180l10-10 10 10H300l8-6 8 6H350l8-40 12 80 8-40H420l10-10 10 10H600"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="scr" data-q="Что вы видите?">
+    <div class="scr-grid wide">
+      <div>
+        <span class="eyebrow"><span data-ic="eye"></span> Честные границы</span>
+        <h1 style="margin-top:.6rem">Только список программ. Ни одной истории болезни.</h1>
+        <p class="lead">Маленький <button class="term" data-term="agent">помощник на компьютере</button> записывает названия программ. Больше ничего.</p>
+      </div>
+      <div class="see2">
+        <div class="seebox yes"><h3><span data-ic="eye"></span> Видим</h3><ul>
+          <li><span data-ic="doc"></span> Название программы</li>
+          <li><span data-ic="layers"></span> Версию</li>
+          <li><span data-ic="pc"></span> На каких компьютерах стоит</li>
+          <li><span data-ic="clock"></span> Когда поставлена</li></ul></div>
+        <div class="seebox no"><h3><span data-ic="eyeoff"></span> Не видим</h3><ul>
+          <li><span data-ic="user"></span> Карты и анализы пациентов</li>
+          <li><span data-ic="lock"></span> Базы данных программ</li>
+          <li><span data-ic="clip"></span> Документы и экран</li>
+          <li><span data-ic="key"></span> Личные файлы и пароли</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scr" data-q="Как программа попадает в реестр?">
+    <div class="scr-grid wide">
+      <div>
+        <span class="eyebrow"><span data-ic="flag"></span> Путь программы</span>
+        <h1 style="margin-top:.6rem">От находки до решения: пять шагов</h1>
+        <p class="lead">Компьютер замечает и считает. Человек подтверждает и решает.</p>
+      </div>
+      <ol class="path row">
+        <li class="stn a"><span class="dot"><em>1</em><span data-ic="search"></span></span><div><h3>Нашли</h3><span class="chip t-auto">компьютер</span><p>Программа замечена на рабочем месте</p></div></li>
+        <li class="stn h"><span class="dot"><em>2</em><span data-ic="check"></span></span><div><h3>Подтвердили</h3><span class="chip t-human">человек</span><p>Ответственный в больнице: нужна ли она</p></div></li>
+        <li class="stn m"><span class="dot"><em>3</em><span data-ic="scale"></span></span><div><h3>Оценили</h3><span class="chip t-auto">компьютер</span> <span class="chip t-human">человек</span><p>Баллы от 0 до 100 по понятным критериям</p></div></li>
+        <li class="stn h"><span class="dot"><em>4</em><span data-ic="stamp"></span></span><div><h3>Решили</h3><span class="chip t-human">человек</span><p>Куратор центра принимает решение</p></div></li>
+        <li class="stn a"><span class="dot"><em>5</em><span data-ic="book"></span></span><div><h3>В реестре</h3><span class="chip t-auto">компьютер</span><p>Запись, журнал, пересчёт баллов</p></div></li>
+      </ol>
+      <div class="actions"><a class="btn ghost" href="kak-rabotaet.html">Подробная схема и расчёт</a></div>
+    </div>
+  </section>
+
+  <section class="scr" data-q="Кто что решает?">
+    <div class="scr-grid wide">
+      <div>
+        <span class="eyebrow"><span data-ic="users"></span> Половина — компьютер, половина — человек</span>
+        <h1 style="margin-top:.6rem">Выбор программы остаётся за людьми</h1>
+      </div>
+      <div class="split">
+        <svg class="ring" viewBox="0 0 120 120" role="img" aria-label="50 на 50"><circle cx="60" cy="60" r="44" fill="none" stroke="#ffd23f" stroke-width="22"/><circle cx="60" cy="60" r="44" fill="none" stroke="#0fb5c6" stroke-width="22" stroke-dasharray="138.2 276.5" transform="rotate(-90 60 60)"/><circle cx="60" cy="60" r="55" fill="none" stroke="#10242f" stroke-width="2"/><circle cx="60" cy="60" r="33" fill="none" stroke="#10242f" stroke-width="2"/><text x="60" y="67" text-anchor="middle" font-family="Bahnschrift,Segoe UI,sans-serif" font-weight="700" font-size="22" fill="#10242f">50/50</text></svg>
+        <div class="col-card a"><h3><span data-ic="monitor"></span> Компьютер</h3><ul><li>Собирает список</li><li>Сравнивает с реестром</li><li>Ищет повторы и старые версии</li><li>Считает 4 критерия из 10</li></ul></div>
+        <div class="col-card h"><h3><span data-ic="users"></span> Человек</h3><ul><li>Подтверждает находку</li><li>Оценивает пользу и безопасность</li><li>Решает: «да» или «нет»</li><li>Утверждает веса оценки</li></ul></div>
+      </div>
+      <div class="roles5"><span><span data-ic="doctor"></span> Врач</span><span><span data-ic="building"></span> Ответственный в больнице</span><span><span data-ic="search"></span> Эксперт</span><span><span data-ic="shield"></span> Безопасность</span><span><span data-ic="stamp"></span> Куратор</span></div>
+    </div>
+  </section>
+
+  <section class="scr" data-q="Можно ли верить оценке?">
+    <div class="scr-grid">
+      <div>
+        <span class="eyebrow"><span data-ic="thermo"></span> Прозрачная оценка</span>
+        <h1 style="margin-top:.6rem">Балл виден насквозь</h1>
+        <p class="lead">Десять критериев, открытые веса. Балл <span class="hl">подсказывает</span> решение, но не принимает его.</p>
+        <div class="actions"><a class="btn" href="kak-rabotaet.html#calc">Попробовать расчёт</a></div>
+      </div>
+      <div class="therm">
+        <b class="small" style="display:block">Пример: балл программы</b>
+        <div class="tube" aria-hidden="true"><i class="z1"></i><i class="z2"></i><i class="z3"></i><span class="mark"><b>83,7</b>пример</span></div>
+        <div class="lab"><span>меньше 60: не рекомендована</span><span>60–79: допустима</span><span>80+</span></div>
+        <div class="crit" aria-label="10 критериев"><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i><i class="h"></i></div>
+        <div class="crit-l"><span class="a">считает компьютер (4)</span><span class="h">оценивают люди (6)</span></div>
+        <p class="xs muted" style="margin:.8rem 0 0">Безопасность или закон нарушены — программу нельзя рекомендовать при любом балле.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scr" data-q="С чего начать?">
+    <div class="scr-grid wide">
+      <div>
+        <span class="eyebrow"><span data-ic="clock"></span> <button class="term" data-term="pilot" style="color:inherit">Пилот</button> 90 дней</span>
+        <h1 style="margin-top:.6rem">Начнём с 5–7 больниц</h1>
+      </div>
+      <div class="tl3">
+        <div class="st"><b class="d">дни 1–30</b><h3>Подключаем</h3><p>Ставим помощника, собираем первый список</p></div>
+        <div class="st"><b class="d">дни 31–60</b><h3>Разбираем</h3><p>Находки, заявки врачей, первые оценки</p></div>
+        <div class="st"><b class="d">дни 61–90</b><h3>Подводим итог</h3><p>Реестр, отчёт, решение о расширении</p></div>
+      </div>
+      <div class="need3"><div><span data-ic="building"></span> Назначить 5–7 больниц</div><div><span data-ic="user"></span> Ответственного в каждой</div><div><span data-ic="list"></span> Согласовать перечень наблюдения</div></div>
+      <div class="actions"><a class="btn lg" href="login.html">Войти в демо <span data-ic="arrow"></span></a><a class="btn lg ghost" href="kak-rabotaet.html">Как считается балл</a></div>
+    </div>
+  </section>
+
+</main>
+<p class="s-foot">Демонстрационный макет. Названия больниц, программ и все цифры вымышлены. Персональных данных нет.</p>
+
+<div class="deckbar">
+  <button class="btn ghost" type="button" id="prev" aria-label="Назад"><span data-ic="back"></span> Назад</button>
+  <span class="cnt" id="cnt"></span>
+  <button class="btn" type="button" id="next">Далее <span data-ic="arrow"></span></button>
+</div>
+
+<script src="js/icons.js"></script>
+<script src="js/glossary.js"></script>
+<script>
+(function () {
+  var scr = [].slice.call(document.querySelectorAll('.scr')), nav = document.getElementById('qnav'), cur = 0;
+  nav.innerHTML = scr.map(function (s, i) { return '<button type="button" data-i="' + i + '"><i>' + (i + 1) + '</i>' + s.getAttribute('data-q') + '</button>'; }).join('');
+  function go(i, push) {
+    cur = Math.max(0, Math.min(scr.length - 1, i));
+    scr.forEach(function (s, k) { s.classList.toggle('on', k === cur); });
+    [].forEach.call(nav.children, function (b, k) { b.classList.toggle('on', k === cur); b.classList.toggle('done', k < cur); });
+    var b = nav.children[cur]; if (b && b.scrollIntoView) { nav.scrollLeft = b.offsetLeft - 16; }
+    document.getElementById('cnt').textContent = (cur + 1) + ' из ' + scr.length;
+    document.getElementById('prev').disabled = cur === 0;
+    var nx = document.getElementById('next'); nx.disabled = cur === scr.length - 1;
+    window.scrollTo(0, 0);
+    if (push !== false) { history.replaceState(null, '', '#' + (cur + 1)); }
+  }
+  nav.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) go(+b.getAttribute('data-i')); });
+  document.getElementById('prev').onclick = function () { go(cur - 1); };
+  document.getElementById('next').onclick = function () { go(cur + 1); };
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-next]')) { go(cur + 1); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+  var x0 = null; document.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', function (e) { if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 70 && !e.target.closest('.qnav')) { go(cur + (dx < 0 ? 1 : -1)); } }, { passive: true });
+  var h = parseInt((location.hash || '').replace('#', ''), 10); go(h >= 1 && h <= scr.length ? h - 1 : 0, false);
+})();
+</script>
+</body>
+</html>

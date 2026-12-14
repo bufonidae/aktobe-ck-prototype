@@ -1,0 +1,39 @@
+/* Расчёт балла: общие стили публичной и закрытой частей */
+.dots { display: inline-flex; gap: 3px; vertical-align: middle; }
+.dots b { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink); background: linear-gradient(90deg, var(--cy) calc(var(--f) * 100%), #fff calc(var(--f) * 100%)); display: inline-block; }
+.dots.empty { color: var(--muted); font-size: .8rem; }
+.sd { font-size: .82rem; color: var(--ink2); margin-left: .35em; }
+.sbar { display: flex; height: 14px; border-radius: 7px; overflow: hidden; background: #fff; border: 2px solid var(--ink); min-width: 120px; }
+.sbar i { display: block; height: 100%; }
+.sbar i.a { background: var(--cy); } .sbar i.h { background: var(--sun); } .sbar i.r { background: transparent; }
+.tbl.bd td { vertical-align: top; }
+.tbl.bd .why { color: var(--ink2); max-width: 340px; }
+.tbl.bd tfoot td { border-top: 2px solid var(--ink); border-bottom: 0; background: var(--sun-l); }
+.tbl.bd .big { font: 700 1.9rem/1 var(--head); }
+.note { margin-top: .8rem; padding: .7rem .9rem; border-radius: var(--r); font-size: .88rem; background: var(--cy-l); border: 2px solid var(--cy); }
+.note.warn { background: var(--bad-l); border-color: var(--bad); }
+.note.info { background: var(--sun-l); border-color: var(--sun); }
+.legend-dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid var(--ink); margin-right: .35em; vertical-align: -1px; }
+.fm { display: grid; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+.fm li { display: grid; grid-template-columns: 2.2rem 1fr; gap: .6rem; align-items: start; font-size: .92rem; }
+.fm li .ic { width: 2rem; height: 2rem; padding: .35rem; border-radius: 10px; border: 2px solid var(--ink); background: var(--sun); }
+.fm li.stop .ic { background: var(--bad-l); }
+.fm li.ok .ic { background: var(--ok-l); }
+.fm li.au .ic { background: var(--cy-l); }
+.fm b { font-family: var(--head); }
+.tw { overflow-x: auto; }
+/* таблица разбора на телефоне — карточки */
+@media (max-width: 720px) {
+  .tbl.bd thead { display: none; }
+  .tbl.bd, .tbl.bd tbody, .tbl.bd tfoot, .tbl.bd tr { display: block; }
+  .tbl.bd tbody tr { border: 2px solid var(--ink); border-radius: var(--r); margin-bottom: .7rem; padding: .3rem .6rem; background: #fff; }
+  .tbl.bd td { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; border: 0; padding: .35rem 0; }`n  .tbl.bd td > .v { flex: 1; min-width: 0; text-align: right; }
+  .tbl.bd td::before { content: attr(data-label); font: 700 .7rem var(--head); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); text-align: left; flex: 0 0 auto; padding-top: .2em; }
+  .tbl.bd td:first-child { display: block; font-size: 1rem; border-bottom: 1px dashed var(--line); }
+  .tbl.bd td:first-child > .v { text-align: left; }
+  .tbl.bd td:first-child::before { display: none; }
+  .tbl.bd .why { max-width: none; }
+  .tbl.bd tfoot tr { border: 2px solid var(--ink); border-radius: var(--r); background: var(--sun-l); padding: .6rem; }
+  .tbl.bd tfoot td { display: block; text-align: left; background: none; border: 0; padding: .2rem 0; }
+  .tbl.bd tfoot td::before { display: none; }
+}

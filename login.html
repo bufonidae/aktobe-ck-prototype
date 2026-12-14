@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Демо-вход · Центр компетенций цифровизации</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="site">
+<header class="s-top">
+  <a class="brand" href="index.html">
+    <span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l2.5-7 4 14 2.5-7H22"/></svg></span>
+    <span><b>Центр компетенций цифровизации</b><small>Ақтөбе облысы</small></span>
+  </a>
+  <span class="sp"></span>
+  <a class="btn ghost sm" href="index.html">На главную</a>
+</header>
+<main class="page">
+  <span class="eyebrow"><span data-ic="key"></span> Демо-вход</span>
+  <h1 style="margin-top:.5rem">Кем вы хотите посмотреть систему?</h1>
+  <p class="lead">Пароль не нужен. У каждой роли свои возможности: это видно по цветной полоске.</p>
+  <div class="legend-row" aria-label="Обозначения"><span class="full">всё</span><span class="own">только своя больница</span><span class="read">только смотреть</span><span class="none">закрыто</span></div>
+  <div id="resume" class="callout" style="display:none;margin-top:1rem"></div>
+  <div class="roles-grid" id="roles"></div>
+  <p class="small muted" style="margin-top:1.6rem">Данные вымышлены и хранятся только в этом браузере. Сбросить их можно кнопкой «Сбросить демо» внутри системы.</p>
+</main>
+<script src="js/icons.js"></script>
+<script src="js/glossary.js"></script>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script>
+(function () {
+  var K = window.AKCK, D = K.D, esc = K.esc;
+  K.load();
+  var SHORT = {
+    doctor: ['doctor', 'Подаёт заявки на нужные программы, голосует за пожелания коллег'],
+    mo_resp: ['building', 'Подтверждает находки и заявки врачей своей больницы'],
+    expert: ['search', 'Оценивает программы, решает, повтор это или нет'],
+    ib: ['shield', 'Проверяет безопасность программ'],
+    curator: ['stamp', 'Принимает решения и утверждает правила оценки'],
+    admin: ['pc', 'Следит, чтобы помощники на компьютерах работали'],
+    observer: ['eye', 'Смотрит сводку и отчёты, ничего не меняет']
+  };
+  var LV = { full: ['full', 'всё'], own: ['own', 'своя больница'], read: ['read', 'смотреть'] };
+  var h = '';
+  K.ROLE_ORDER.forEach(function (r) {
+    var R = K.ROLES[r], S = SHORT[r], acc = '';
+    K.SCREENS.forEach(function (s) {
+      var a = s.access[r];
+      acc += '<i class="' + (a ? LV[a][0] : 'none') + '" title="' + esc(s.title) + ': ' + (a ? LV[a][1] : 'закрыто') + '"></i>';
+    });
+    var sel = '';
+    if (R.scoped) {
+      sel = '<select data-mo aria-label="Больница">';
+      D.mos.forEach(function (m) { sel += '<option value="' + m.id + '"' + (m.id === 8 ? ' selected' : '') + '>' + esc(m.short) + '</option>'; });
+      sel += '</select>';
+    }
+    h += '<div class="rcard"><div class="top"><span class="av">' + ICON(S[0]) + '</span><div><h3>' + esc(R.name) + '</h3><div class="who">' + esc(R.who) + '</div></div></div><p>' + S[1] + '</p>' +
+      '<div class="access" aria-label="Доступ к 11 разделам">' + acc + '</div>' +
+      '<div class="sel">' + sel + '<button class="btn" type="button" data-role="' + r + '">Войти</button></div></div>';
+  });
+  document.getElementById('roles').innerHTML = h;
+  document.getElementById('roles').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-role]'); if (!b) return;
+    var card = b.closest('.rcard'), sel = card.querySelector('[data-mo]');
+    K.session.set(b.getAttribute('data-role'), sel ? +sel.value : 8);
+    location.href = 'app.html#/overview';
+  });
+  var s = K.session.get();
+  if (s) {
+    var box = document.getElementById('resume'); box.style.display = 'block';
+    box.innerHTML = 'Вы уже входили как <b>' + esc(K.ROLES[s.role].name) + '</b>. <a href="app.html#/overview">Продолжить</a>';
+  }
+})();
+</script>
+</body>
+</html>

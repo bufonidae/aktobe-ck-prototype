@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Центр компетенций цифровизации · Актюбинская область — демо</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/score.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="appbody">
+<header class="apptop">
+  <a class="brand" href="index.html" title="На главную" aria-label="На главную">
+    <span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l2.5-7 4 14 2.5-7H22"/></svg></span>
+    <span><b>Центр компетенций цифровизации</b><small>Ақтөбе облысы</small></span>
+  </a>
+  <div class="rolecard" id="rolecard"></div>
+  <span class="demo">демо · данные условные</span>
+  <span class="sp"></span>
+  <label class="sr" for="roleSel">Роль</label>
+  <select id="roleSel" data-rolesel aria-label="Сменить роль"></select>
+  <button class="tb" type="button" data-act="bell" id="bell" aria-label="Что ждёт вас"><span data-ic="bell"></span><span class="tx">Задачи</span><span class="dot" id="belln" style="display:none"></span></button>
+  <button class="tb gl" type="button" data-gl-open><span data-ic="book"></span><span class="tx">Словарик</span></button>
+  <a class="tb exit" href="login.html"><span data-ic="back"></span><span class="tx">Выйти</span></a>
+</header>
+<nav class="tabstrip" id="nav" aria-label="Разделы"></nav>
+<div class="pop" id="pop"></div>
+<main class="content" id="view" tabindex="-1"></main>
+
+<nav class="bnav" id="bnav" aria-label="Основные разделы"></nav>
+<div class="sheet" id="sheet"><div class="sbox" id="sbox"></div></div>
+<div class="ovl" id="ovl"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/icons.js"></script>
+<script src="js/glossary.js"></script>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/score-ui.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+<script src="js/v-overview.js"></script>
+<script src="js/v-work.js"></script>
+<script src="js/v-catalog.js"></script>
+<script src="js/v-system.js"></script>
+<script>AKCK.start();</script>
+</body>
+</html>

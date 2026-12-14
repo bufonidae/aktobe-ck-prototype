@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как это работает · Центр компетенций цифровизации</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/score.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body class="site">
+<header class="s-top">
+  <a class="brand" href="index.html">
+    <span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h5l2.5-7 4 14 2.5-7H22"/></svg></span>
+    <span><b>Центр компетенций цифровизации</b><small>Ақтөбе облысы</small></span>
+  </a>
+  <span class="sp"></span>
+  <button class="btn ghost sm gl" type="button" data-gl-open>Словарик</button>
+  <a class="btn sm" href="login.html">Войти в демо</a>
+</header>
+
+<main class="page">
+  <a class="small" href="index.html">← На главную</a>
+  <h1 style="margin-top:.6rem">Как заявка проходит путь до решения?</h1>
+  <p class="lead">Голубые шаги выполняет компьютер, жёлтые — люди. Листайте схему вправо, если она не помещается.</p>
+  <div class="lane-wrap"><div id="lanes"></div></div>
+  <div class="legend-row"><span style="--c:var(--cy)">компьютер: собирает, сравнивает, считает</span><span style="--c:var(--sun)">человек: подтверждает, оценивает, решает</span></div>
+
+  <div class="calc" style="margin-top:1.6rem">
+    <div class="box shadow"><span class="eyebrow">Вход А</span><h3 style="margin-top:.4rem">Программа уже стоит, заявки нет</h3><p class="small" style="margin:0">Помощник нашёл её на компьютере. Ответственный в больнице решает: подать заявку, отклонить или объединить с уже известной.</p></div>
+    <div class="box shadow"><span class="eyebrow">Вход Б</span><h3 style="margin-top:.4rem">Программы ещё нет, но она нужна</h3><p class="small" style="margin:0">Врач описывает задачу. Система сразу показывает, что похожее уже есть в реестре, чтобы не ставить повтор.</p></div>
+  </div>
+
+  <div class="ecg" style="margin:2.4rem 0 1.2rem"></div>
+
+  <span class="eyebrow"><span data-ic="scale"></span> Прозрачный алгоритм</span>
+  <h2 style="margin-top:.5rem">Откуда берётся балл?</h2>
+  <p class="lead">Десять критериев, у каждого свой вес. Чем длиннее полоска, тем сильнее критерий влияет на балл.</p>
+  <div class="box" id="crit"></div>
+
+  <div class="calc">
+    <div class="box"><h3>Правило простыми словами</h3><div id="formula"></div></div>
+    <div class="box"><h3>Что считает компьютер</h3>
+      <div class="crow a"><div class="t"><span class="k">U</span> Пользуются ли врачи</div><div class="s">Сколько компьютеров запускали программу хотя бы 5 дней за месяц</div></div>
+      <div class="crow a"><div class="t"><span class="k">D</span> Нет ли повторов</div><div class="s">В скольких больницах стоит ещё похожая программа</div></div>
+      <div class="crow a"><div class="t"><span class="k">V</span> Версия и поддержка</div><div class="s">Сколько компьютеров на свежей версии; поддержка закончилась — не выше 1</div></div>
+      <div class="crow a"><div class="t"><span class="k">S</span> Охват</div><div class="s">В скольких нужных отделениях программа уже стоит</div></div>
+    </div>
+  </div>
+
+  <div class="ecg ink" style="margin:2.4rem 0 1.2rem" id="calc"></div>
+  <h2>Попробуйте сами</h2>
+  <p class="lead">Выберите программу и двигайте оценки экспертов. Балл пересчитается сразу. Это только пример, в системе оценки вносят эксперты и всё остаётся в журнале.</p>
+  <div class="calc">
+    <div class="box">
+      <div class="fld"><label class="f" for="pick">Программа из реестра</label><select id="pick"></select></div>
+      <div id="meta" class="small muted" style="margin-bottom:1rem"></div>
+      <div class="eyebrow" style="margin:.8rem 0 .5rem">А что если оценка другая?</div>
+      <div id="sliders"></div>
+      <button class="btn ghost sm" id="sreset" type="button">Вернуть оценки экспертов</button>
+    </div>
+    <div class="box shadow">
+      <div class="bigscore"><div class="v num" id="bscore">0</div><div id="bchip"></div></div>
+      <div id="bar" style="margin:.7rem 0"></div>
+      <div class="xs muted" style="margin-bottom:.8rem"><span class="legend-dot" style="background:var(--cy)"></span>вклад компьютера &nbsp; <span class="legend-dot" style="background:var(--sun)"></span>вклад людей</div>
+      <div id="bdwrap" class="tw"></div>
+    </div>
+  </div>
+
+  <div class="actions" style="margin-top:2rem"><a class="btn lg" href="login.html">Войти в демо <span data-ic="arrow"></span></a><a class="btn lg ghost" href="index.html">На главную</a></div>
+</main>
+<p class="s-foot" style="padding-bottom:2rem">Демонстрационный макет. Названия и цифры вымышлены.</p>
+
+<script src="js/icons.js"></script>
+<script src="js/glossary.js"></script>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/score-ui.js"></script>
+<script>
+(function () {
+  var K = window.AKCK, D = K.D, esc = K.esc;
+  K.load();
+
+  /* ---- схема по дорожкам ---- */
+  function lanes() {
+    var X0 = 44, STEP = 150, W = 130, H = 86;
+    var Y = { a: 46, m: 158, c: 270 };
+    function bx(col) { return X0 + col * STEP; }
+    var boxes = [
+      { id: 'a0', t: 'a', col: 0, n: '1', h: 'Помощник на ПК', s: 'записывает список программ' },
+      { id: 'a1', t: 'a', col: 1, n: '2', h: 'Нашли программу', s: 'сверка с реестром' },
+      { id: 'm1', t: 'm', col: 1, n: 'Б', h: 'Заявка врача', s: 'нужна новая программа' },
+      { id: 'm2', t: 'm', col: 2, n: '3', h: 'Ответственный', s: 'подать, отклонить, объединить' },
+      { id: 'a3', t: 'a', col: 3, n: '4', h: 'Проверка повторов', s: 'нет ли уже такой' },
+      { id: 'c3', t: 'c', col: 3, n: '5', h: 'Эксперт', s: 'польза и связи с другими системами' },
+      { id: 'c4', t: 'c', col: 4, n: '6', h: 'Безопасность', s: 'заключение специалиста' },
+      { id: 'a5', t: 'a', col: 5, n: '7', h: 'Расчёт балла', s: 'по открытой формуле' },
+      { id: 'c6', t: 'c', col: 6, n: '8', h: 'Куратор', s: 'итоговое решение' },
+      { id: 'a7', t: 'a', col: 7, n: '9', h: 'Реестр и журнал', s: 'запись и пересчёт' }
+    ];
+    var byId = {}; boxes.forEach(function (b) { byId[b.id] = b; b.x = bx(b.col); b.y = Y[b.t]; });
+    var svg = '<svg viewBox="0 0 1240 372" role="img" aria-label="Схема: компьютер и человек">';
+    svg += '<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#10242f"/></marker></defs>';
+    var lanesDef = [
+      { y: 38, h: 100, f: '#eefafb', l: 'КОМПЬЮТЕР' },
+      { y: 150, h: 100, f: '#fffbea', l: 'БОЛЬНИЦА' },
+      { y: 262, h: 100, f: '#fff6d6', l: 'ЦЕНТР' }
+    ];
+    lanesDef.forEach(function (L) {
+      svg += '<rect x="2" y="' + L.y + '" width="1236" height="' + L.h + '" rx="12" fill="' + L.f + '" stroke="#10242f" stroke-width="1.5" stroke-dasharray="5 4"/>';
+      svg += '<text transform="translate(20,' + (L.y + L.h / 2) + ') rotate(-90)" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1.4" fill="#10242f" font-family="Bahnschrift,Segoe UI,Arial">' + L.l + '</text>';
+    });
+    function mid(b) { return { l: b.x, r: b.x + W, t: b.y, b: b.y + H, cx: b.x + W / 2, cy: b.y + H / 2 }; }
+    function arrow(path) { svg += '<path d="' + path + '" fill="none" stroke="#10242f" stroke-width="2" marker-end="url(#ar)"/>'; }
+    function link(a, b, mode) {
+      var A = mid(byId[a]), B = mid(byId[b]);
+      if (mode === 'h') { arrow('M' + A.r + ' ' + A.cy + 'H' + (B.l - 2)); }
+      else if (mode === 'down') { arrow('M' + A.cx + ' ' + A.b + 'V' + (B.t - 2)); }
+      else { var xm = A.r + (B.l - A.r) / 2; arrow('M' + A.r + ' ' + A.cy + 'H' + xm + 'V' + B.cy + 'H' + (B.l - 2)); }
+    }
+    link('a0', 'a1', 'h'); link('a1', 'm2', 'elbow'); link('m1', 'm2', 'h'); link('m2', 'a3', 'elbow');
+    link('a3', 'c3', 'down'); link('c3', 'c4', 'h'); link('c4', 'a5', 'elbow'); link('a5', 'c6', 'elbow'); link('c6', 'a7', 'elbow');
+    boxes.forEach(function (b) {
+      var auto = b.t === 'a', fill = auto ? '#d5f3f6' : '#ffe58a', st = '#10242f';
+      svg += '<g><rect x="' + (b.x + 3) + '" y="' + (b.y + 3) + '" width="' + W + '" height="' + H + '" rx="10" fill="#10242f"/><rect x="' + b.x + '" y="' + b.y + '" width="' + W + '" height="' + H + '" rx="10" fill="' + fill + '" stroke="' + st + '" stroke-width="2"/>';
+      svg += '<circle cx="' + (b.x + 16) + '" cy="' + (b.y + 16) + '" r="10" fill="#10242f"/><text x="' + (b.x + 16) + '" y="' + (b.y + 20) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Bahnschrift,Segoe UI,Arial">' + b.n + '</text>';
+      svg += '<text x="' + (b.x + 10) + '" y="' + (b.y + 42) + '" font-size="12.5" font-weight="700" fill="#10242f" font-family="Bahnschrift,Segoe UI,Arial">' + esc(b.h) + '</text>';
+      var words = b.s.split(' '), lines = [''], k = 0;
+      words.forEach(function (w) { if ((lines[k] + ' ' + w).length > 21) { lines.push(w); k++; } else { lines[k] = (lines[k] ? lines[k] + ' ' : '') + w; } });
+      lines.forEach(function (ln, i) { svg += '<text x="' + (b.x + 10) + '" y="' + (b.y + 58 + i * 13) + '" font-size="10.5" fill="#34505e" font-family="Segoe UI,Arial">' + esc(ln) + '</text>'; });
+      svg += '</g>';
+    });
+    svg += '<text x="' + (bx(0) - 2) + '" y="' + (Y.m + 44) + '" font-size="11" fill="#34505e" font-style="italic" font-family="Georgia,serif">вход А: находка на компьютере</text>';
+    svg += '<text x="' + (bx(0) - 2) + '" y="' + (Y.m + 60) + '" font-size="11" fill="#34505e" font-style="italic" font-family="Georgia,serif">вход Б: нужна новая программа</text>';
+    svg += '<text x="' + (bx(3) + 8) + '" y="' + (Y.m + 44) + '" font-size="11" fill="#34505e" font-style="italic" font-family="Georgia,serif">если похожая есть, решает эксперт</text>';
+    svg += '</svg>';
+    document.getElementById('lanes').innerHTML = svg;
+  }
+  lanes();
+
+  /* ---- критерии: наглядные полосы ---- */
+  var cb = '';
+  D.criteria.forEach(function (c) {
+    cb += '<div class="crow ' + (c.type === 'auto' ? 'a' : 'h') + '"><div class="t"><span class="k">' + c.key + '</span> ' + esc(c.name) + ' ' + K.ui.typeTag(c.type) + '<span style="margin-left:auto" class="num">' + c.w + '</span></div><div class="w"><i style="width:' + (c.w / 15 * 100) + '%"></i></div><div class="s">' + esc(c.src) + '</div></div>';
+  });
+  document.getElementById('crit').innerHTML = cb;
+  document.getElementById('formula').innerHTML = K.ui.formulaHTML();
+
+  /* ---- калькулятор ---- */
+  var base = K.baseWeights(), pick = document.getElementById('pick'), cur = null, ex = {};
+  var opts = '';
+  K.programs().slice().sort(function (a, b) { return a.id < b.id ? -1 : 1; }).forEach(function (p) { opts += '<option value="' + p.id + '">' + esc(p.name) + '</option>'; });
+  pick.innerHTML = opts; pick.value = 'P01';
+  function build() {
+    cur = K.program(pick.value); ex = {};
+    var h = '';
+    ['F', 'I', 'B', 'T', 'P', 'N'].forEach(function (k) {
+      var c = D.criteria.filter(function (x) { return x.key === k; })[0], v = cur.ex[k];
+      h += '<div class="crow h"><div class="t"><span class="k">' + k + '</span> ' + esc(c.short) + '</div><div class="rg"><input type="range" min="0" max="5" step="1" value="' + (v == null ? 0 : v) + '" data-k="' + k + '" aria-label="' + esc(c.short) + '"><b id="sv' + k + '">' + (v == null ? '—' : v) + '</b></div></div>';
+    });
+    document.getElementById('sliders').innerHTML = h;
+    document.getElementById('meta').innerHTML = esc(K.className(cur.cls)) + ' · ' + esc(cur.vendor) + '<br>' + esc(cur.desc);
+    draw();
+  }
+  function draw() {
+    var sc = K.score(cur, { weights: base, ex: ex });
+    document.getElementById('bscore').textContent = K.round1(sc.total).toFixed(1);
+    document.getElementById('bchip').innerHTML = K.ui.statusChip(sc.suggested) + '<div class="xs muted" style="margin-top:.2rem">' + esc(sc.suggestedWhy) + '</div>';
+    document.getElementById('bdwrap').innerHTML = K.ui.breakdown(cur, sc);
+    document.getElementById('bar').innerHTML = K.ui.splitBar(sc);
+  }
+  document.getElementById('sliders').addEventListener('input', function (e) {
+    var k = e.target.getAttribute('data-k'); if (!k) return;
+    ex[k] = +e.target.value; document.getElementById('sv' + k).textContent = e.target.value; draw();
+  });
+  pick.addEventListener('change', build);
+  document.getElementById('sreset').addEventListener('click', build);
+  build();
+})();
+</script>
+</body>
+</html>
