@@ -27,7 +27,7 @@
   function tileCard(c) {
     var vals = distVals(metric, c.st), tabs = [['noreq', 'Найдено без заявки'], ['cover', 'Охват компьютеров'], ['dups', 'Повторы']];
     var hint = { noreq: 'Чем темнее и краснее район, тем больше найденных программ ждут решения.', cover: 'Процент компьютеров, на которых работает помощник. Жёлтый — охват ещё низкий.', dups: 'Красный — в больницах района стоит несколько похожих программ.' }[metric];
-    var h = '<div class="card"><h3>Где в области нужно внимание?<span class="sp"></span><span class="chip line">схема условная</span></h3>' +
+    var h = '<div class="card"><h3>Где в области нужно внимание?</h3>' +
       U.ex('область по районам, цвет плитки — выбранный показатель.', 'сразу видно, в какие районы стоит позвонить или поехать в первую очередь.', hint + ' Нажмите на плитку — справа появятся больницы района. Штриховка — районы, ещё не подключённые к пилоту.') +
       '<div class="tabs">' + tabs.map(function (t) { return '<button type="button" data-act="metric" data-m="' + t[0] + '" class="' + (metric === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>';
     h += '<div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:start"><div>' + Ch.tiles(D.districts, vals, { sel: selDist }) + '</div><div>';
@@ -40,7 +40,7 @@
       });
       h += '</ul>';
     } else if (selDist) { h += '<p class="small muted">В районе «' + esc(K.district(selDist).name) + '» больницы ещё не подключены.</p>'; }
-    else { h += '<div class="callout"><b>Подсказка.</b> Нажмите на любой район, чтобы увидеть его больницы. Распределение больниц по районам в демо придумано.</div>'; }
+    else { h += '<div class="callout"><b>Подсказка.</b> Нажмите на любой район, чтобы увидеть его больницы.</div>'; }
     return h + '</div></div></div>';
   }
 
@@ -123,7 +123,7 @@
   }
   function lineCard() {
     var s = D.series;
-    return '<div class="card"><h3>Становится ли лучше?<span class="sp"></span><span class="chip line">демо-данные</span></h3>' +
+    return '<div class="card"><h3>Становится ли лучше?</h3>' +
       U.ex('как менялись три показателя за 12 недель.', 'если линии «без заявок» и «повторов» идут вниз, порядок наводится.', 'Каждая точка — неделя. Чем ниже жёлтая и красная линии и выше голубая, тем лучше.') +
       Ch.line([{ name: 'Найдено без заявки', data: s.noRequest, color: '#f0a500', area: true }, { name: 'Повторы', data: s.dupes, color: COL.rust }, { name: 'Подано заявок за неделю', data: s.requests, color: COL.teal }], s.weeks, { h: 200, step: 5, label: 'Динамика за 12 недель' }) +
       '<div class="xs muted"><span class="legend-dot" style="background:#f0a500"></span>найдено без заявки <span class="legend-dot" style="background:' + COL.rust + ';margin-left:.7em"></span>повторы <span class="legend-dot" style="background:' + COL.teal + ';margin-left:.7em"></span>заявки</div></div>';
@@ -147,7 +147,7 @@
     render: function (c) {
       var k = K.kpi(c.scope), scoped = !!c.scope;
       var h = U.head(scoped ? 'Что происходит в «' + K.mo(c.scope).short + '»?' : 'Что происходит в области?',
-        scoped ? 'Сводка по вашей больнице и общий реестр программ.' : 'Главные цифры, затем — что ждёт решения людей. Все данные демонстрационные.',
+        scoped ? 'Сводка по вашей больнице и общий реестр программ.' : 'Главные цифры, затем — что ждёт решения людей.',
         '<button class="btn ghost" data-act="see">Что система видит и не видит</button>');
       h += tasksCard(c) + kpis(k, scoped);
       h += '<div class="stack">' + duoCard(c, k);

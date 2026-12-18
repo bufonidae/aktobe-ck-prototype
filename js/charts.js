@@ -87,7 +87,7 @@
     o = o || {}; var R = 44, w = Math.sqrt(3) * R, pad = 12;
     var maxCol = 0, maxRow = 0; districts.forEach(function (d) { if (d.col > maxCol) maxCol = d.col; if (d.row > maxRow) maxRow = d.row; });
     var W = (maxCol + 1.6) * w + pad * 2, H = (maxRow * 1.5 + 2) * R + pad * 2;
-    var s = '<svg viewBox="0 0 ' + W.toFixed(0) + ' ' + H.toFixed(0) + '" width="100%" role="img" aria-label="Схема районов (условная)" ' + F + '>';
+    var s = '<svg viewBox="0 0 ' + W.toFixed(0) + ' ' + H.toFixed(0) + '" width="100%" role="img" aria-label="Схема районов" ' + F + '>';
     s += '<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fbe7e0"/><line x1="0" y1="0" x2="0" y2="6" stroke="#ecd3cb" stroke-width="2"/></pattern></defs>';
     districts.forEach(function (d) {
       var cx = pad + w / 2 + d.col * w + (d.row % 2 ? w / 2 : 0), cy = pad + R + d.row * 1.5 * R;

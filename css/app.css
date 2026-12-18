@@ -12,7 +12,6 @@ body.appbody { background: var(--paper); padding-bottom: 76px; }
 .rolecard b { font: 700 .95rem var(--head); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46vw; }
 .rolecard .mo { font-size: .74rem; color: var(--coral-d); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46vw; }
 .apptop .sp { flex: 1; }
-.apptop .demo { display: none; font: 700 .68rem var(--head); letter-spacing: .08em; text-transform: uppercase; padding: .25em .8em; border-radius: 99px; background: var(--sun); border: 2px solid var(--ink); }
 .apptop select { width: auto; min-height: 40px; max-width: 230px; display: none; padding: .3em .6em; font-size: .88rem; }
 .tb { min-height: 40px; min-width: 40px; border: 2px solid var(--ink); background: #fff; border-radius: var(--r); padding: .3em .8em; font: 700 .85rem var(--sans); cursor: pointer; text-decoration: none; color: var(--ink); position: relative; display: inline-flex; align-items: center; gap: .4em; }
 .tb:hover { background: var(--sun-l); color: var(--ink); }
@@ -22,7 +21,7 @@ body.appbody { background: var(--paper); padding-bottom: 76px; }
 @media (min-width: 900px) {
   .apptop { padding: .6rem 1.6rem; gap: .8rem; }
   .apptop .brand b { display: block; } .apptop .brand small { display: block; }
-  .apptop .demo { display: inline-block; } .apptop select { display: block; }
+  .apptop select { display: block; }
   .tb .tx { display: inline; } .apptop .exit, .apptop .gl { display: inline-flex; }
   .apptop .burger { display: none; }
   .rolecard b, .rolecard .mo { max-width: 260px; }

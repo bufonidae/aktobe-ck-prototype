@@ -95,7 +95,7 @@
     K.ROLE_ORDER.forEach(function (r) { ro += '<option value="' + r + '"' + (r === c.role ? ' selected' : '') + '>' + esc(K.ROLES[r].name) + '</option>'; });
     document.getElementById('sbox').innerHTML = '<div class="sh"><h3>Все разделы</h3><button class="x" type="button" data-act="menu" aria-label="Закрыть">×</button></div>' +
       '<label class="f" for="roleSel2">Смотреть как</label><select id="roleSel2" data-rolesel>' + ro + '</select>' + sheet +
-      '<div class="acts"><button class="btn ghost" type="button" data-act="see">Что система видит и не видит</button><button class="btn ghost" type="button" data-gl-open>Словарик терминов</button><button class="btn ghost" type="button" data-act="reset">Сбросить демо-данные</button><a class="btn" href="login.html">Выйти</a></div>';
+      '<div class="acts"><button class="btn ghost" type="button" data-act="see">Что система видит и не видит</button><button class="btn ghost" type="button" data-gl-open>Словарик терминов</button><button class="btn ghost" type="button" data-act="reset">Сбросить данные</button><a class="btn" href="login.html">Выйти</a></div>';
 
     document.getElementById('rolecard').innerHTML = '<span class="rl">Вы вошли как</span><b>' + esc(R.name) + '</b><span class="mo">' + (R.scoped ? esc(K.mo(c.mo).short) : 'вся область') + '</span>';
     document.getElementById('roleSel').innerHTML = ro;
@@ -160,7 +160,7 @@
     renderNav();
     if (view.mount) { view.mount(el, c, r.args); }
     if (window.ICON) { ICON.fill(document); }
-    document.title = (view.title || scr.title) + ' · Центр компетенций (демо)';
+    document.title = (view.title || scr.title) + ' · Центр компетенций';
     if (keepScroll && prev === r.name) { window.scrollTo(0, y); } else { window.scrollTo(0, 0); }
   };
   K.go = function (hash) { if (location.hash === hash) { K.render(); } else { location.hash = hash; } };
@@ -202,9 +202,9 @@
   K.actions.see = function () { document.getElementById('sheet').classList.remove('on'); K.openSees(); };
   K.actions.reset = function () {
     document.getElementById('sheet').classList.remove('on');
-    K.modal('Сбросить демо-данные?', '<p>Заявки, решения, голоса, изменённые веса и записи журнала вернутся к исходным. Выбранная роль сохранится.</p>', '<button class="btn ghost" data-act="close">Отмена</button><button class="btn danger" data-act="reset-ok">Сбросить</button>');
+    K.modal('Сбросить данные?', '<p>Заявки, решения, голоса, изменённые веса и записи журнала вернутся к исходным. Выбранная роль сохранится.</p>', '<button class="btn ghost" data-act="close">Отмена</button><button class="btn danger" data-act="reset-ok">Сбросить</button>');
   };
-  K.actions['reset-ok'] = function () { K.reset(); K.closeModal(); K.render(); K.toast('Демо-данные сброшены'); };
+  K.actions['reset-ok'] = function () { K.reset(); K.closeModal(); K.render(); K.toast('Данные сброшены'); };
   K.actions.bell = function () {
     var c = K.ctx(), p = document.getElementById('pop'), t = K.tasks(c.role, c.mo);
     var h = '<h4>Что ждёт вас</h4>';
@@ -218,7 +218,7 @@
 
   K.start = function () {
     K.load();
-    // прямая ссылка для показа: app.html?role=curator&mo=8#/scoring (только демо-роли, без авторизации)
+    // прямая ссылка: app.html?role=curator&mo=8#/scoring
     var qm = /[?&]role=(\w+)/.exec(location.search), qo = /[?&]mo=(\d+)/.exec(location.search);
     if (qm && K.ROLES[qm[1]]) { K.session.set(qm[1], qo ? +qo[1] : 8); }
     if (!K.session.get()) { location.replace('login.html'); return; }
